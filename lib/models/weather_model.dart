@@ -17,6 +17,13 @@ class WeatherModel {
 
   // TODO: parse the API JSON response and return a WeatherModel
   factory WeatherModel.fromJson(Map<String, dynamic> json) {
-    throw UnimplementedError();
+    return WeatherModel(
+      cityName: json['name'],
+      temperature: (json['main']['temp'] as num).toDouble(),
+      description: json['weather'][0]['description'],
+      icon: json['weather'][0]['icon'],
+      humidity: json['main']['humidity'],
+      windSpeed: (json['wind']['speed'] as num).toDouble(),
+    );
   }
 }

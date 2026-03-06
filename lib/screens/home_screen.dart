@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/weather_model.dart';
 import '../services/location_service.dart';
 import '../services/weather_service.dart';
@@ -32,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     // TODO: uncomment this once the services are implemented
-    // _fetchWeather();
+    _fetchWeather();
   }
 
   Future<void> _fetchWeather() async {
@@ -43,8 +44,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
     try {
       // TODO: get coordinates from LocationService
-      // TODO: pass coordinates to WeatherService
-      // TODO: update _weather with the result
+      final coords = await _locationService.getCurrentLocation();
+      final weather = await _weatherService.getWeatherByLocation(
+        coords.latitude,
+        coords.longitude,
+      );
+
+      setState(() {
+        _weather = weather;
+        _isLoading = false;
+      });
     } catch (e) {
       setState(() {
         _error = e.toString().replaceFirst('Exception: ', '');
